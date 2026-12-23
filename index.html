@@ -1,114 +1,200 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FootyIntel | Football Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FootyIntel | SAMROT V5.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
-header{background:#101d30;padding:24px 18px;border-bottom:1px solid #26364d}
-header h1{color:#36d399;margin:0;font-size:28px}
-header p{color:#a9b8ca;margin-bottom:0}
-main{max-width:750px;margin:25px auto;padding:16px}
-.card{background:#142238;border:1px solid #263b55;border-radius:14px;padding:20px;margin-bottom:18px}
-h2{margin-top:0;color:#36d399}
-label{display:block;margin:15px 0 7px;color:#cbd5e1}
-input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #40536d;background:#0b1729;color:white;font-size:16px}
-button{width:100%;padding:14px;margin-top:18px;background:#10b981;border:0;border-radius:8px;color:#06251c;font-weight:bold;font-size:16px}
-.result{display:none;line-height:1.8}
-.note{font-size:13px;color:#9aabc0}
-footer{text-align:center;color:#8495aa;padding:25px}
+body{margin:0;background:#0b1220;color:#e8eef8;font-family:Arial,sans-serif;padding:16px}
+header{text-align:center;padding:22px 8px}
+h1{color:#54d6a0;margin:0 0 8px}
+.sub{color:#9aabc2;font-size:14px}
+.card{background:#151f30;border:1px solid #293950;border-radius:13px;padding:16px;margin:14px 0}
+h2{font-size:19px;color:#54d6a0;margin-top:0}
+h3{font-size:16px;color:#c9d7e9}
+label{display:block;margin:13px 0 6px;color:#c9d7e9}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #40516a;background:#0d1726;color:white;font-size:16px}
+button{width:100%;padding:14px;background:#16875e;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold;margin-top:18px}
+.factor{display:grid;grid-template-columns:1fr 105px;gap:10px;align-items:center;margin:10px 0}
+.factor label{margin:0;font-size:14px}
+.factor input{padding:10px}
+.gate{display:flex;align-items:center;gap:10px;margin:12px 0;color:#d7e2ef}
+.gate input{width:20px;height:20px}
+.result{background:#0d1726;border-radius:9px;padding:14px;margin-top:12px;line-height:1.8;overflow-wrap:anywhere}
+.verdict{font-size:25px;font-weight:bold;margin:8px 0}
+.good{color:#54d6a0}
+.bad{color:#ff7777}
+.small{font-size:12px;color:#9aabc2;line-height:1.5}
 </style>
 </head>
 <body>
 <header>
 <h1>⚽ FootyIntel</h1>
-<p>Football match intelligence and statistical analysis</p>
+<div class="sub">Powered by SAMROT V5.0</div>
+<p class="small">Football Market Intelligence & Probability Engine</p>
 </header>
 
-<main>
 <section class="card">
-<h2>Match Form Analyzer</h2>
-<p>Compare the recent performance of two football teams.</p>
-
-<label for="home">Home team</label>
-<input id="home" placeholder="e.g. Arsenal">
-
-<label for="away">Away team</label>
-<input id="away" placeholder="e.g. Chelsea">
-
-<label for="homeForm">Home team's last 5 results</label>
-<select id="homeForm">
-<option value="">Select results</option>
-<option value="WWWWW">WWWWW</option>
-<option value="WWWWD">WWWWD</option>
-<option value="WWDDD">WWDDD</option>
-<option value="WDDLL">WDDLL</option>
-<option value="DDDDD">DDDDD</option>
-<option value="LLLLL">LLLLL</option>
+<h2>1. Match Information</h2>
+<label>Home team</label>
+<input id="home" placeholder="Enter home team">
+<label>Away team</label>
+<input id="away" placeholder="Enter away team">
+<label>Market being assessed</label>
+<select id="market">
+<option value="home">Home Win</option>
+<option value="draw">Draw</option>
+<option value="away">Away Win</option>
+<option value="over">Over 2.5 Goals</option>
+<option value="under">Under 2.5 Goals</option>
+<option value="btts">BTTS YES</option>
+<option value="nobtts">BTTS NO</option>
 </select>
-
-<label for="awayForm">Away team's last 5 results</label>
-<select id="awayForm">
-<option value="">Select results</option>
-<option value="WWWWW">WWWWW</option>
-<option value="WWWWD">WWWWD</option>
-<option value="WWDDD">WWDDD</option>
-<option value="WDDLL">WDDLL</option>
-<option value="DDDDD">DDDDD</option>
-<option value="LLLLL">LLLLL</option>
-</select>
-
-<button onclick="analyze()">Analyze Match</button>
-</section>
-
-<section class="card result" id="result">
-<h2>Analysis Results</h2>
-<div id="output"></div>
 </section>
 
 <section class="card">
-<h2>About FootyIntel</h2>
-<p>FootyIntel is an open-source project designed to explore football statistics, team performance and match analysis.</p>
-<p class="note">This early version uses manually selected form data. It does not provide guaranteed predictions or betting advice.</p>
+<h2>2. Expected Goals</h2>
+<p class="small">Enter independently researched expected-goal estimates. These are inputs, not live statistics.</p>
+<label>Expected home goals (λH)</label>
+<input id="lh" type="number" min="0" max="10" step="0.01" placeholder="e.g. 1.40">
+<label>Expected away goals (λA)</label>
+<input id="la" type="number" min="0" max="10" step="0.01" placeholder="e.g. 1.10">
 </section>
-</main>
 
-<footer>FootyIntel © 2026 | Open-source football project</footer>
+<section class="card">
+<h2>3. SAMROT Weighted Factors</h2>
+<p class="small">Enter a rating from 0 to 1 for each assessed factor. Leave a factor blank if it has not been assessed. Missing factors earn zero points.</p>
+<div class="factor"><label>Market compatibility (25)</label><input id="f1" type="number" min="0" max="1" step="0.01" placeholder="0–1"></div>
+<div class="factor"><label>Recent form (20)</label><input id="f2" type="number" min="0" max="1" step="0.01" placeholder="0–1"></div>
+<div class="factor"><label>Scoring / defensive compatibility (20)</label><input id="f3" type="number" min="0" max="1" step="0.01" placeholder="0–1"></div>
+<div class="factor"><label>Venue performance (15)</label><input id="f4" type="number" min="0" max="1" step="0.01" placeholder="0–1"></div>
+<div class="factor"><label>Tactical / motivation (10)</label><input id="f5" type="number" min="0" max="1" step="0.01" placeholder="0–1"></div>
+<div class="factor"><label>Head-to-head (5)</label><input id="f6" type="number" min="0" max="1" step="0.01" placeholder="0–1"></div>
+<div class="factor"><label>Squad / schedule (5)</label><input id="f7" type="number" min="0" max="1" step="0.01" placeholder="0–1"></div>
+</section>
+
+<section class="card">
+<h2>4. Absolute Qualification Gates</h2>
+<p class="small">Tick a gate only when its requirement has actually been verified.</p>
+<label class="gate"><input type="checkbox" class="gatebox"> Fixture and market identity verified</label>
+<label class="gate"><input type="checkbox" class="gatebox"> Essential market evidence verified</label>
+<label class="gate"><input type="checkbox" class="gatebox"> Market compatibility established</label>
+<label class="gate"><input type="checkbox" class="gatebox"> Credible success pathway established</label>
+<label class="gate"><input type="checkbox" class="gatebox"> No critical market mismatch</label>
+<label class="gate"><input type="checkbox" class="gatebox"> Dual-error correction completed</label>
+<button onclick="analyse()">ANALYSE MATCH</button>
+<div id="output" class="result">Your SAMROT assessment will appear here.</div>
+</section>
+
+<section class="card">
+<h2>Important Model Limitations</h2>
+<p class="small">This version uses an independent Poisson model and manually supplied expected goals. It does not verify fixtures, retrieve live statistics, validate team news, or establish betting value. Its KEEP / REMOVE result is only as reliable as the evidence entered. A calculated probability is not a guarantee.</p>
+</section>
 
 <script>
-function analyze(){
-const home=document.getElementById("home").value.trim();
-const away=document.getElementById("away").value.trim();
-const hf=document.getElementById("homeForm").value;
-const af=document.getElementById("awayForm").value;
-
-if(!home||!away||!hf||!af){
-alert("Please enter both teams and select their recent form.");
-return;
+function poisson(lambda,k){
+  let p=Math.exp(-lambda);
+  for(let i=1;i<=k;i++) p*=lambda/i;
+  return p;
 }
 
-function points(form){
-return [...form].reduce((total,r)=>total+(r==="W"?3:r==="D"?1:0),0);
-}
+function analyse(){
+  const home=document.getElementById("home").value.trim();
+  const away=document.getElementById("away").value.trim();
+  const lh=Number(document.getElementById("lh").value);
+  const la=Number(document.getElementById("la").value);
+  const output=document.getElementById("output");
 
-const hp=points(hf);
-const ap=points(af);
+  if(!home||!away){
+    output.textContent="Please enter both team names.";
+    return;
+  }
+  if(document.getElementById("lh").value===""||
+     document.getElementById("la").value===""||
+     !Number.isFinite(lh)||!Number.isFinite(la)||
+     lh<0||la<0||lh>10||la>10){
+    output.textContent="Enter valid expected goals between 0 and 10 for both teams.";
+    return;
+  }
 
-let verdict="Both teams have equal form points.";
-if(hp>ap) verdict=home+" has the stronger recent form.";
-if(ap>hp) verdict=away+" has the stronger recent form.";
+  const weights=[25,20,20,15,10,5,5];
+  let score=0,coverage=0;
+  for(let i=0;i<7;i++){
+    const raw=document.getElementById("f"+(i+1)).value;
+    if(raw!==""){
+      const rating=Number(raw);
+      if(!Number.isFinite(rating)||rating<0||rating>1){
+        output.textContent="Factor ratings must be between 0 and 1.";
+        return;
+      }
+      score+=weights[i]*rating;
+      coverage+=weights[i];
+    }
+  }
 
-document.getElementById("output").innerHTML=
-"<strong>"+home+":</strong> "+hp+"/15 points<br>"+
-"<strong>"+away+":</strong> "+ap+"/15 points<br><br>"+
-"<strong>Form assessment:</strong> "+verdict;
+  let ph=0,pd=0,pa=0,over=0,btts=0;
+  const hp=[],ap=[];
+  for(let i=0;i<=20;i++){
+    hp[i]=poisson(lh,i);
+    ap[i]=poisson(la,i);
+  }
+  const hs=hp.reduce((a,b)=>a+b,0);
+  const as=ap.reduce((a,b)=>a+b,0);
+  for(let i=0;i<=20;i++){
+    hp[i]/=hs;
+    ap[i]/=as;
+  }
 
-document.getElementById("result").style.display="block";
+  for(let x=0;x<=20;x++){
+    for(let y=0;y<=20;y++){
+      const p=hp[x]*ap[y];
+      if(x>y) ph+=p;
+      else if(x===y) pd+=p;
+      else pa+=p;
+      if(x+y>=3) over+=p;
+      if(x>0&&y>0) btts+=p;
+    }
+  }
+
+  const probabilities={
+    home:ph,draw:pd,away:pa,over:over,
+    under:1-over,btts:btts,nobtts:1-btts
+  };
+  const labels={
+    home:"Home Win",draw:"Draw",away:"Away Win",
+    over:"Over 2.5 Goals",under:"Under 2.5 Goals",
+    btts:"BTTS YES",nobtts:"BTTS NO"
+  };
+  const key=document.getElementById("market").value;
+  const probability=probabilities[key];
+  const gates=[...document.querySelectorAll(".gatebox")];
+  const gatePass=gates.every(g=>g.checked);
+  const keep=score>=60&&coverage>=65&&gatePass;
+  const pct=v=>(v*100).toFixed(2)+"%";
+  const verdict=keep?"KEEP":"REMOVE";
+
+  output.innerHTML=
+    "<h3>"+home+" vs "+away+"</h3>"+
+    "<div class='verdict "+(keep?"good":"bad")+"'>"+verdict+"</div>"+
+    "<b>Selected market:</b> "+labels[key]+"<br>"+
+    "<b>Modelled probability:</b> "+pct(probability)+"<br>"+
+    "<b>Home win:</b> "+pct(ph)+"<br>"+
+    "<b>Draw:</b> "+pct(pd)+"<br>"+
+    "<b>Away win:</b> "+pct(pa)+"<br>"+
+    "<b>Over 2.5:</b> "+pct(over)+"<br>"+
+    "<b>Under 2.5:</b> "+pct(1-over)+"<br>"+
+    "<b>BTTS YES:</b> "+pct(btts)+"<br>"+
+    "<b>Football score:</b> "+score.toFixed(2)+"/100<br>"+
+    "<b>Evidence coverage:</b> "+coverage.toFixed(2)+"%<br>"+
+    "<b>Analytical score display:</b> "+(score/10).toFixed(2)+"/10<br>"+
+    "<b>All six gates passed:</b> "+(gatePass?"YES":"NO")+
+    "<p class='small'>Verdict rule: score at least 60, evidence coverage at least 65%, and all six gates passed. The modelled probability is not a validated forecast. This version has not completed live research or independent dual-error review automatically.</p>";
 }
 </script>
 </body>
 </html>
+
+
+
