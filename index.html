@@ -1,1 +1,114 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FootyIntel | Football Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
+header{background:#101d30;padding:24px 18px;border-bottom:1px solid #26364d}
+header h1{color:#36d399;margin:0;font-size:28px}
+header p{color:#a9b8ca;margin-bottom:0}
+main{max-width:750px;margin:25px auto;padding:16px}
+.card{background:#142238;border:1px solid #263b55;border-radius:14px;padding:20px;margin-bottom:18px}
+h2{margin-top:0;color:#36d399}
+label{display:block;margin:15px 0 7px;color:#cbd5e1}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #40536d;background:#0b1729;color:white;font-size:16px}
+button{width:100%;padding:14px;margin-top:18px;background:#10b981;border:0;border-radius:8px;color:#06251c;font-weight:bold;font-size:16px}
+.result{display:none;line-height:1.8}
+.note{font-size:13px;color:#9aabc0}
+footer{text-align:center;color:#8495aa;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ FootyIntel</h1>
+<p>Football match intelligence and statistical analysis</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Match Form Analyzer</h2>
+<p>Compare the recent performance of two football teams.</p>
+
+<label for="home">Home team</label>
+<input id="home" placeholder="e.g. Arsenal">
+
+<label for="away">Away team</label>
+<input id="away" placeholder="e.g. Chelsea">
+
+<label for="homeForm">Home team's last 5 results</label>
+<select id="homeForm">
+<option value="">Select results</option>
+<option value="WWWWW">WWWWW</option>
+<option value="WWWWD">WWWWD</option>
+<option value="WWDDD">WWDDD</option>
+<option value="WDDLL">WDDLL</option>
+<option value="DDDDD">DDDDD</option>
+<option value="LLLLL">LLLLL</option>
+</select>
+
+<label for="awayForm">Away team's last 5 results</label>
+<select id="awayForm">
+<option value="">Select results</option>
+<option value="WWWWW">WWWWW</option>
+<option value="WWWWD">WWWWD</option>
+<option value="WWDDD">WWDDD</option>
+<option value="WDDLL">WDDLL</option>
+<option value="DDDDD">DDDDD</option>
+<option value="LLLLL">LLLLL</option>
+</select>
+
+<button onclick="analyze()">Analyze Match</button>
+</section>
+
+<section class="card result" id="result">
+<h2>Analysis Results</h2>
+<div id="output"></div>
+</section>
+
+<section class="card">
+<h2>About FootyIntel</h2>
+<p>FootyIntel is an open-source project designed to explore football statistics, team performance and match analysis.</p>
+<p class="note">This early version uses manually selected form data. It does not provide guaranteed predictions or betting advice.</p>
+</section>
+</main>
+
+<footer>FootyIntel © 2026 | Open-source football project</footer>
+
+<script>
+function analyze(){
+const home=document.getElementById("home").value.trim();
+const away=document.getElementById("away").value.trim();
+const hf=document.getElementById("homeForm").value;
+const af=document.getElementById("awayForm").value;
+
+if(!home||!away||!hf||!af){
+alert("Please enter both teams and select their recent form.");
+return;
+}
+
+function points(form){
+return [...form].reduce((total,r)=>total+(r==="W"?3:r==="D"?1:0),0);
+}
+
+const hp=points(hf);
+const ap=points(af);
+
+let verdict="Both teams have equal form points.";
+if(hp>ap) verdict=home+" has the stronger recent form.";
+if(ap>hp) verdict=away+" has the stronger recent form.";
+
+document.getElementById("output").innerHTML=
+"<strong>"+home+":</strong> "+hp+"/15 points<br>"+
+"<strong>"+away+":</strong> "+ap+"/15 points<br><br>"+
+"<strong>Form assessment:</strong> "+verdict;
+
+document.getElementById("result").style.display="block";
+}
+</script>
+</body>
+</html>
